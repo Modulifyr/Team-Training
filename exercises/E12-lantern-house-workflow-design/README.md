@@ -6,6 +6,10 @@ Design the reservation-event integration described in the Lantern House exercise
 
 This is a design and documentation exercise. You are not required to create an n8n account, use a paid automation service, or deploy a working integration.
 
+## Training-specific implementation decision
+
+The Notion curriculum describes n8n as the default workflow platform. For this training run, the supervisor has approved a diagram-and-documentation assessment instead of requiring a paid n8n account or a live workflow build. Complete the deliverables below without signing up for n8n. If the curriculum wording appears inconsistent, this exercise guide records the approved practical submission for E12; raise any remaining scope question with the supervisor before proceeding.
+
 ## Required deliverables
 
 1. **Workflow diagram** showing the event flow from trigger to destination.

@@ -31,7 +31,9 @@ This repository supplies GitHub onboarding instructions, safe working rules, and
 
 ## Exercise guides
 
-- [E12 — Lantern House workflow design](exercises/E12-lantern-house-workflow-design/README.md): diagram and documentation submission; no paid n8n account is required for this training exercise.
+- [E11 — Everest Academy static website](exercises/E11-everest-academy-static-website/README.md): Astro implementation exercise.
+- [E12 — Lantern House workflow design](exercises/E12-lantern-house-workflow-design/README.md): diagram and documentation submission for this training run; no paid n8n account required.
+- [E13 — Meridian Health full-stack capstone](exercises/E13-meridian-health-fullstack-capstone/README.md): full-stack coding exercise in an approved isolated environment using synthetic data.
 - [Exercise index and expected outputs](docs/EXERCISE-INDEX.md)
 
 ## Submission

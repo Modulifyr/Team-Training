@@ -1,5 +1,7 @@
 # E12 — Lantern House Integration Workflow Design
 
+**Case pack:** [Training Case Pack — Lantern House](https://app.notion.com/p/435b0a852869819f995ae978c1a9e7b7)
+
 ## Purpose
 
 Design the reservation-event integration described in the Lantern House exercise in the Full-Stack Engineer curriculum.
@@ -9,6 +11,12 @@ This is a design and documentation exercise. You are not required to create an n
 ## Training-specific implementation decision
 
 The Notion curriculum describes n8n as the default workflow platform. For this training run, the supervisor has approved a diagram-and-documentation assessment instead of requiring a paid n8n account or a live workflow build. Complete the deliverables below without signing up for n8n. If the curriculum wording appears inconsistent, this exercise guide records the approved practical submission for E12; raise any remaining scope question with the supervisor before proceeding.
+
+## Case-pack engineering scope and approved training adaptation
+
+The Lantern House case pack's engineering assignment describes a mock reservation-event integration: receive a mock event, validate its shape and signature, map required fields, prevent duplicate processing with an idempotency key, route success and failure, retry transient failures safely, record operational logs without exposing guest data, and document ownership, recovery, and alerting. The case pack names n8n as the default automation platform and says a custom TypeScript service needs a documented reason.
+
+For this training run, the approved assessment is a **design-only submission** because a paid n8n subscription is not being provided. Do not create a paid account or connect a live system. Your diagram and supporting documents must still describe how the required workflow would behave, including the validation, idempotency, retry, failure, logging, security, and recovery requirements above. If you propose a TypeScript implementation instead, explain why it is justified; you are not required to build it for this exercise.
 
 ## Required deliverables
 

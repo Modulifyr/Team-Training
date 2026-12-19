@@ -1,76 +1,269 @@
-# E11 — Everest Academy Static Website
+# Everest Academy — School Information Website
 
-**Case pack:** [Training Case Pack — Everest Academy](https://app.notion.com/p/435b0a8528698171b038c84e9933b05c)
+Everest Academy is a **fictional independent school** used in Modulifyr's internal
+engineering training programme. This repository contains a static public
+information website built with **Astro**, designed to help parents and guardians
+understand the school, discover its programmes, and take the next step in
+admissions.
 
-## Purpose
+> **Note:** This is a training project, not a live school website. No admissions
+> system is connected, no personal data is collected, and the site must not be
+> described as production-ready or as being connected to a live admissions
+> system.
 
-Build the engineering deliverable described in the Everest Academy case pack: a responsive public information website using Astro. This is a static Launch Kit exercise, not a school-management system.
+## Project objective
 
-## Required implementation
+The site helps parents and guardians:
 
-- Build with Astro, following the assigned curriculum and approved repository setup.
-- Create reusable navigation, programme-card, and admissions-call-to-action components.
-- Use semantic HTML and accessible navigation.
-- Implement responsive, mobile-first layouts.
-- Optimize images and other assets.
-- Separate content from presentation where appropriate.
-- Add page metadata and basic technical SEO.
-- Provide a working link to an approved third-party enquiry/admissions form, or an approved embed if explicitly assigned.
-- Check the result in a browser and perform basic performance checks.
+1. Understand Everest Academy and its educational offering.
+2. Discover available educational programmes.
+3. Understand progression between programme stages.
+4. Find admissions information without navigating multiple unrelated pages.
+5. Identify the correct next step for an admissions enquiry.
+6. Access school updates when verified content is available.
 
-## Design and content constraints
+The four programme pathways are: **Early Years**, **Cambridge Primary**, **IGCSE**
+and **A-Level**.
 
-- Use the fictional school's supplied navy, gold, and neutral palette from the case pack.
-- Use Playfair Display for display headings and Inter for body text.
-- Do not use Modulifyr's brand palette for this fictional client.
-- Do not invent school results, accreditations, fees, admission dates, or other facts not supplied by the case.
-- Use only supplied or approved assets and fictional content.
+## Homepage architecture (parent-first editorial layout)
 
-## Explicitly out of scope
+The homepage follows the section order below:
 
-Do not add:
-- user login or authentication;
-- student records;
-- stored application or enquiry data;
-- a custom admissions backend;
-- a student or parent portal;
-- school-management functionality.
+1. **Editorial hero** — school identity, headline, primary CTAs.
+2. **About Everest Academy** — brief institutional introduction.
+3. **Programme pathways** — Early Years → Cambridge Primary → IGCSE → A-Level
+   presented as a continuous progression journey.
+4. **Educational approach** — hidden until approved content is available.
+5. **School life** — learning environment overview (details pending confirmation).
+6. **Admissions** — process steps and prominent enquiry CTA.
+7. **School news** — hidden until approved content is available.
+8. **Institutional footer** — navigation, programme links, copyright.
 
-A static site may link to or embed an approved third-party form. It must not become a custom backend.
+## Technology stack
 
-## Suggested repository structure
+| Layer | Technology | Version |
+|-------|------------|---------|
+| Framework | Astro | ^7.5.2 |
+| Language | TypeScript (strict) | via `astro/tsconfigs/strict` |
+| Styling | Hand-written CSS (custom properties, Grid/Flexbox) | — |
+| Fonts | Playfair Display (editorial headings), Inter (body/UI) | Google Fonts |
+| Verification | Playwright (dev dependency) | latest |
 
-Adapt this to the assigned Astro starter and do not overwrite existing project conventions:
+No database, no backend, no authentication, no payment processing, and no
+frontend framework (React/Vue/etc.) beyond Astro itself.
 
-```text
-src/
-  components/
-    Navigation.astro
-    ProgrammeCard.astro
-    AdmissionsCTA.astro
-  layouts/
-    BaseLayout.astro
-  pages/
-    index.astro
-  data/
-    programmes.ts
-public/
-  images/
-README.md
+## Installation
+
+```sh
+npm install
 ```
 
-## Submission evidence
+## Development
 
-Include in your pull request:
+Start the dev server (per `AGENTS.md`, use background mode):
 
-- desktop and mobile screenshots;
-- a brief explanation of the page structure and reusable components;
-- accessibility checks performed;
-- browser and performance checks performed, with actual results;
-- any assumptions or missing content that needs supervisor confirmation.
+```sh
+npm run dev          # astro dev
+# or, per AGENTS.md:
+astro dev --background
+```
 
-## Acceptance criteria
+Manage the background server with `astro dev stop`, `astro dev status` and
+`astro dev logs`.
 
-The page makes the school's identity and programme pathways easy to understand, provides a clear admissions next step, works on mobile, uses accessible semantic structure, and stays within the static-site scope.
+The site runs at `http://localhost:4321`.
 
-Do not claim the site is production-ready or connected to a live admissions system.
+## Build
+
+```sh
+npm run build   # astro build → ./dist
+npm run preview # astro preview
+```
+
+Type-checking:
+
+```sh
+npx astro check
+```
+
+## Project structure
+
+```
+everesr academy/
+├── public/
+│   ├── favicon.svg          # existing brand-neutral favicon
+│   └── favicon.ico
+├── src/
+│   ├── components/
+│   │   ├── BaseLayout.astro      # shared page structure, metadata, fonts
+│   │   ├── Navigation.astro      # responsive navigation + mobile menu
+│   │   ├── Footer.astro          # site footer (no fabricated contact info)
+│   │   ├── ProgrammeCard.astro   # reusable programme card
+│   │   └── SchoolUpdateCard.astro # reusable update card
+│   ├── data/
+│   │   ├── site.ts        # site metadata + admissions URL config
+│   │   ├── programmes.ts  # the 4 programme pathways (content)
+│   │   ├── approach.ts    # educational approach (empty, gated)
+│   │   └── updates.ts     # school updates (empty, gated)
+│   ├── styles/
+│   │   └── global.css     # design tokens + base styles
+│   └── pages/
+│       └── index.astro    # homepage (8-section editorial layout)
+├── docs/
+│   └── evidence/          # browser verification screenshots
+├── .env.example           # environment variable template
+├── .env                   # gitignored; do not commit
+├── astro.config.mjs
+├── package.json
+├── tsconfig.json
+└── README.md
+```
+
+### Reusable components
+
+- **BaseLayout.astro** — `<html>` shell, `<head>` metadata (title, description,
+  Open Graph, canonical), Google Fonts preconnect/load, global CSS,
+  skip-to-content link, Navigation, main slot, Footer.
+- **Navigation.astro** — sticky minimal header with wordmark, desktop links,
+  accessible mobile toggle (aria-expanded/controls, Escape to close, closes after
+  selection), visible focus states. The "School Updates" link renders only when
+  approved update content exists.
+- **ProgrammeCard.astro** — card accepting a `Programme` prop (name, stage,
+  description, link).
+- **SchoolUpdateCard.astro** — card for a school update (title, date,
+  description, link).
+- **Footer.astro** — wordmark, explore/programmes/admissions links, attribution,
+  copyright. Contact and social links render only when verified info is supplied.
+
+## Content management
+
+Content is separated from presentation and lives in `src/data/`.
+
+- **Modify programme descriptions:** edit `src/data/programmes.ts`
+  (`programmes` array). Each entry has `slug`, `name`, `stage`, `description`,
+  optional `link`.
+- **Add a school update:** add an entry to the `updates` array in
+  `src/data/updates.ts` (`id`, `title`, optional `date`, `description`,
+  optional `image`, optional `link`). The updates section and navigation link
+  render only when entries exist.
+- **Add educational approach content:** add entries to the `approach` array in
+  `src/data/approach.ts` (`id`, `heading`, `body`). The approach section and
+  navigation link render only when entries exist.
+- **Update website metadata:** edit the `title`/`description` passed to
+  `BaseLayout` in `src/pages/index.astro`, and the `site` object in
+  `src/data/site.ts`.
+- **Replace approved images:** add image files to `public/images/` and reference
+  them from the data files. Do not fetch images from external websites.
+- **Update admissions information:** edit `src/data/programmes.ts` (programme
+  links/descriptions), the admissions steps/copy in
+  `src/pages/index.astro`, and the external form URL via environment config.
+
+## Environment configuration
+
+Copy `.env.example` to `.env` and fill in values **only when approved by the
+school**:
+
+```
+PUBLIC_SITE_URL=                      # live public URL (canonical + Open Graph)
+PUBLIC_ADMISSIONS_FORM_URL=           # approved external admissions form URL
+```
+
+- `PUBLIC_ADMISSIONS_FORM_URL` is validated: only `https:` or an explicitly
+  approved `http:` URL is accepted. When unset, the site shows an internal
+  "Contact admissions" action and notes that the external form integration is
+  pending approval. It is **not** represented as a connected admissions system.
+- Do not store secrets in `.env`. `.env` is gitignored and must not be committed.
+
+## Outstanding approvals
+
+The following information is **not confirmed** and must not be fabricated. It is
+represented with placeholders or the relevant sections are hidden entirely:
+
+- School address, phone number, email
+- Founding year / school history
+- Programme age ranges, durations, entry requirements, fees
+- Admissions deadlines and application instructions
+- Academic results, accreditation status, awards
+- Staff/faculty profiles, facilities, testimonials
+- School-specific educational philosophy, values and learning outcomes
+- Actual admissions application URL (`PUBLIC_ADMISSIONS_FORM_URL`)
+- Approved school imagery and Open Graph image
+
+Where information is unavailable, the site uses controlled placeholders such as
+"Programme details to be confirmed by the school" and the educational approach
+and school news sections remain hidden until approved material is supplied.
+
+## Testing
+
+### Commands executed
+
+| Command | Purpose | Result |
+|---------|---------|--------|
+| `npm install` | Install dependencies | Completed |
+| `npx astro check` | TypeScript type-check | 0 errors, 0 warnings |
+| `npm run build` (`astro build`) | Static production build | Build succeeded, 1 page |
+
+### Browser verification
+
+Verified with Google Chrome headless at viewport widths
+320 / 375 / 430 / 768 / 1024 / 1440 / 1920:
+
+- No horizontal scroll at any viewport (`scrollWidth === viewportWidth`)
+- Zero console/page errors at any viewport
+- Responsive navigation (mobile toggle, close-after-select, Escape close)
+- Homepage sections render in correct order; unapproved sections (approach,
+  updates) hidden until content exists
+
+### Screenshots
+
+Saved in `docs/evidence/`:
+
+- `desktop-home.png` — 1440 × 900
+- `mobile-home.png` — 375 × 812
+
+### Accessibility
+
+- Semantic HTML (`nav`, `main`, `section`, `footer`, `h1`–`h3`, `time`, `ol`)
+- Skip-to-content link
+- One primary page heading; logical heading hierarchy
+- ARIA attributes on navigation (`aria-label`, `role="menu"`, `aria-expanded`,
+  `aria-controls`, `role="menuitem"`)
+- Visible `:focus-visible` focus indicators
+- Keyboard-navigable mobile menu
+- Decorative images use empty `alt`; meaningful images use descriptive alt
+- Colour contrast checked against WCAG 2.2 AA; gold is not used for small text
+  on white/cream backgrounds (fails AA)
+- Reduced-motion supported
+
+### SEO
+
+- Page title, meta description, `lang="en-GB"`
+- Open Graph title/description/type/locale
+- Canonical URL only when `PUBLIC_SITE_URL` is confirmed
+- Favicon, semantic document structure, descriptive internal links
+
+### Performance
+
+- Static HTML output, minimal JavaScript (navigation toggle only)
+- No render-blocking framework; fonts loaded via Google Fonts `display=swap`
+- Efficient CSS; no unnecessary dependencies or animations
+
+## Content integrity
+
+No academic results, facilities, fees, dates, age groups, accreditations,
+testimonials or school achievements are invented. All unconfirmed information is
+either marked as pending confirmation or omitted entirely.
+
+## Acceptance criteria status
+
+The build passes, type-checks cleanly, has no horizontal overflow or console
+errors across the required viewports, uses the supplied Everest Academy palette,
+uses Playfair Display and Inter, presents all four programmes, provides a
+prominent admissions next step, is responsive, separates content from
+presentation, uses semantic/accessible HTML, includes basic SEO, optimises
+imagery, and contains no fabricated school information or unrequested backend.
+
+> **This website is not production-ready and is not connected to a live
+> admissions system.** Missing approvals are listed under "Outstanding
+> approvals" above and must be confirmed by the school or supervisor before any
+> public deployment.

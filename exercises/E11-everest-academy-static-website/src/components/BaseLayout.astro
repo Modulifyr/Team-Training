@@ -1,0 +1,70 @@
+---
+import "../styles/global.css";
+import Navigation from "./Navigation.astro";
+import Footer from "./Footer.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+}
+
+const { title = "Everest Academy", description, canonical } = Astro.props;
+
+const pageTitle = title ? `${title} | Everest Academy` : "Everest Academy";
+const pageDescription =
+  description ||
+  "Independent school offering a continuous educational pathway from Early Years through Cambridge Primary, IGCSE and A-Level.";
+const pageCanonical = canonical || undefined;
+const ogImage = undefined; // Only set when an approved Open Graph image asset exists.
+---
+
+<!DOCTYPE html>
+<html lang="en-GB">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="generator" content={Astro.generator} />
+
+		<meta name="description" content={pageDescription} />
+		<meta name="author" content="Everest Academy" />
+
+		<title>{pageTitle}</title>
+
+		{pageCanonical && <link rel="canonical" href={pageCanonical} />}
+
+		{/* Open Graph metadata (image omitted until an approved asset exists) */}
+		<meta property="og:title" content={pageTitle} />
+		<meta property="og:description" content={pageDescription} />
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="en_GB" />
+		{ogImage && <meta property="og:image" content={ogImage} />}
+
+		{/* Fonts: Playfair Display (display) + Inter (body/UI) */}
+		<link
+			rel="preconnect"
+			href="https://fonts.googleapis.com"
+			crossorigin=""
+		/>
+		<link
+			rel="preconnect"
+			href="https://fonts.gstatic.com"
+			crossorigin=""
+		/>
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&display=swap"
+		/>
+	</head>
+	<body>
+		<a href="#main-content" class="skip-link">Skip to main content</a>
+
+		<Navigation />
+
+		<main id="main-content"><slot /></main>
+
+		<Footer />
+	</body>
+</html>

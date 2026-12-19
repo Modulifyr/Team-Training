@@ -1,0 +1,72 @@
+---
+import ProgrammeCard from "./ProgrammeCard.astro";
+import { programmes } from "../data/programmes";
+
+interface Props {}
+
+const { } = Astro.props;
+---
+
+<section id="programmes" class="programme-navigation section">
+	<div class="container">
+		<div class="section-header">
+			<p class="eyebrow">Curriculum pathways</p>
+			<h2 class="section-title">A pathway for every stage of learning</h2>
+			<p class="section-intro">
+				Everest Academy offers four educational programmes, structured as
+				a continuous progression from Early Years through to A-Level.
+				Detailed programme information is to be confirmed by the school.
+			</p>
+			<hr class="gold-rule" />
+		</div>
+
+		<div class="programme-grid">
+			{programmes.map((programme) => (
+				<ProgrammeCard programme={programme} />
+			))}
+		</div>
+
+		<p class="programme-note text-muted">
+			Ages, entry requirements, fees and curriculum details for each
+			programme are pending confirmation by the school. Use the enquiry
+			link on any programme to contact admissions.
+		</p>
+	</div>
+</section>
+
+<style>
+	.programme-navigation {
+		background: var(--color-white);
+	}
+
+	.section-title {
+		font-size: var(--fs-h2);
+		margin: 0 0 var(--space-2) 0;
+	}
+
+	.section-intro {
+		font-size: 1.0625rem;
+		color: var(--color-muted);
+		margin: 0 0 var(--space-3) 0;
+	}
+
+	.programme-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+		gap: var(--space-4);
+		margin-bottom: var(--space-4);
+	}
+
+	.programme-note {
+		font-size: var(--fs-small);
+		text-align: center;
+		max-width: 60ch;
+		margin: 0 auto;
+	}
+
+	@media (max-width: 640px) {
+		.programme-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

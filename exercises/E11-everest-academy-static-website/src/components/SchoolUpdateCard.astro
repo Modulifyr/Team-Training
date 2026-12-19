@@ -1,0 +1,116 @@
+---
+import type { SchoolUpdate } from "../data/updates";
+
+interface Props {
+  update: SchoolUpdate;
+}
+
+const { update } = Astro.props;
+---
+
+<article class="update-card">
+	<div class="update-media">
+		<img
+			src={update.image}
+			alt={update.imageAlt}
+			width="520"
+			height="325"
+		/>
+	</div>
+
+	<div class="update-body">
+		<h3 class="update-title">{update.title}</h3>
+		<p class="update-description">{update.description}</p>
+		<a href={update.link || "#updates"} class="update-link">
+			<span class="update-dash" aria-hidden="true">&mdash;</span>
+			<span>Read more</span>
+			<span class="update-arrow" aria-hidden="true">&rarr;</span>
+		</a>
+	</div>
+</article>
+
+<style>
+	.update-card {
+		display: flex;
+		flex-direction: column;
+		background: var(--color-white);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-md);
+		overflow: hidden;
+		box-shadow: var(--shadow-card);
+		transition: transform var(--transition-base), box-shadow var(--transition-base);
+		height: 100%;
+	}
+
+	.update-card:hover {
+		transform: translateY(-3px);
+		box-shadow: var(--shadow-card-hover);
+	}
+
+	.update-media {
+		aspect-ratio: 16 / 10;
+		width: 100%;
+		overflow: hidden;
+		background: var(--color-cream-alt);
+	}
+
+	.update-media img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 360ms ease;
+	}
+
+	.update-card:hover .update-media img {
+		transform: scale(1.03);
+	}
+
+	.update-body {
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+		padding: 1.375rem 1.5rem 1.5rem;
+	}
+
+	.update-title {
+		font-family: var(--font-display);
+		font-size: 1.25rem;
+		font-weight: 500;
+		color: var(--color-navy);
+		margin: 0 0 0.5rem 0;
+	}
+
+	.update-description {
+		font-size: 0.875rem;
+		line-height: 1.55;
+		color: var(--color-muted);
+		margin: 0 0 1.25rem 0;
+		flex: 1;
+	}
+
+	.update-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		font-size: 0.8125rem;
+		font-weight: 600;
+		color: var(--color-navy);
+	}
+
+	.update-dash {
+		color: var(--color-muted);
+		font-weight: 400;
+	}
+
+	.update-arrow {
+		transition: transform var(--transition-fast);
+	}
+
+	.update-link:hover {
+		color: var(--color-gold-text);
+	}
+
+	.update-link:hover .update-arrow {
+		transform: translateX(3px);
+	}
+</style>

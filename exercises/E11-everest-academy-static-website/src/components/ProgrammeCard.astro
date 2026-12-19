@@ -1,0 +1,126 @@
+---
+import type { Programme } from "../data/programmes";
+
+interface Props {
+  programme: Programme;
+}
+
+const { programme } = Astro.props;
+---
+
+<article
+	id={`programme-${programme.slug}`}
+	class="programme-card"
+	aria-labelledby={`programme-${programme.slug}-title`}
+>
+	<div class="programme-media">
+		<img
+			src={programme.image}
+			alt={programme.imageAlt}
+			width="480"
+			height="300"
+		/>
+	</div>
+
+	<div class="programme-body">
+		<h3 class="programme-title" id={`programme-${programme.slug}-title`}>
+			{programme.name}
+		</h3>
+
+		<p class="programme-description">{programme.description}</p>
+
+		<div class="programme-footer">
+			<a href={programme.link || "#admissions"} class="programme-link">
+				<span>Learn more</span>
+				<span class="programme-arrow" aria-hidden="true">&rarr;</span>
+			</a>
+		</div>
+	</div>
+</article>
+
+<style>
+	.programme-card {
+		display: flex;
+		flex-direction: column;
+		background: var(--color-white);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-md);
+		overflow: hidden;
+		box-shadow: var(--shadow-card);
+		transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+		height: 100%;
+	}
+
+	.programme-card:hover {
+		transform: translateY(-3px);
+		box-shadow: var(--shadow-card-hover);
+		border-color: #DCD6CA;
+	}
+
+	.programme-media {
+		aspect-ratio: 16 / 10;
+		width: 100%;
+		overflow: hidden;
+		background: var(--color-cream);
+	}
+
+	.programme-media img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 360ms ease;
+	}
+
+	.programme-card:hover .programme-media img {
+		transform: scale(1.03);
+	}
+
+	.programme-body {
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+		padding: 1.25rem 1.375rem 1.375rem;
+	}
+
+	.programme-title {
+		font-family: var(--font-display);
+		font-size: 1.25rem;
+		font-weight: 500;
+		color: var(--color-navy);
+		margin: 0 0 0.5rem 0;
+	}
+
+	.programme-description {
+		font-size: 0.875rem;
+		line-height: 1.55;
+		color: var(--color-muted);
+		margin: 0 0 1.125rem 0;
+		flex: 1;
+	}
+
+	.programme-footer {
+		padding-top: 0.875rem;
+		border-top: 1px solid #EFECE5;
+	}
+
+	.programme-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		font-size: 0.8125rem;
+		font-weight: 600;
+		color: var(--color-navy);
+	}
+
+	.programme-arrow {
+		transition: transform var(--transition-fast);
+	}
+
+	.programme-link:hover {
+		color: var(--color-gold-text);
+	}
+
+	.programme-link:hover .programme-arrow {
+		transform: translateX(3px);
+	}
+</style>

@@ -1,0 +1,566 @@
+---
+import BaseLayout from "../components/BaseLayout.astro";
+import ProgrammeCard from "../components/ProgrammeCard.astro";
+import SchoolUpdateCard from "../components/SchoolUpdateCard.astro";
+import { programmes } from "../data/programmes";
+import { updates } from "../data/updates";
+import { site, isExternalUrlAllowed } from "../data/site";
+
+const admissionsFormUrl = site.admissionsFormUrl;
+const hasExternalForm = isExternalUrlAllowed(admissionsFormUrl);
+---
+
+<BaseLayout
+	title="Home"
+	description="Everest Academy offers a world-class education from early years through to A-Level."
+>
+	<!-- 1. Hero Section -->
+	<section id="hero" class="hero">
+		<div class="hero-backdrop" aria-hidden="true">
+			<img
+				src="/images/hero-student.jpg"
+				alt=""
+				class="hero-bg-img"
+			/>
+			<div class="hero-scrim"></div>
+		</div>
+
+		<div class="container hero-container">
+			<div class="hero-content">
+				<h1 class="hero-title">
+					Discover a pathway
+					<br />
+					for every stage
+					<br />
+					of learning.
+				</h1>
+
+				<p class="hero-subtitle">
+					Everest Academy offers a world-class education
+					from early years through to A-Level.
+				</p>
+
+				<div class="hero-actions">
+					<a href="#admissions" class="btn-pill btn-pill--gold">
+						Explore Admissions <span aria-hidden="true">&rarr;</span>
+					</a>
+					<a href="#programmes" class="btn-pill btn-pill--outline">
+						Explore Programmes
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- 2. Explore Our Programmes -->
+	<section id="programmes" class="programmes-section">
+		<div class="container">
+			<div class="section-heading-block">
+				<p class="section-eyebrow">OUR PROGRAMMES</p>
+				<div class="eyebrow-rule" aria-hidden="true"></div>
+				<h2 class="section-title">Explore Our Programmes</h2>
+			</div>
+
+			<div class="programmes-grid">
+				{programmes.map((programme) => (
+					<ProgrammeCard programme={programme} />
+				))}
+			</div>
+		</div>
+	</section>
+
+	<!-- 3. Our Educational Approach -->
+	<section id="approach" class="approach-section">
+		<div class="container approach-grid">
+			<div class="approach-content">
+				<h2 class="section-title">
+					Our Educational
+					<br />
+					Approach
+				</h2>
+				<div class="approach-rule" aria-hidden="true"></div>
+				<p class="approach-body">
+					At Everest Academy, we combine academic excellence with a
+					supportive, inclusive community.
+				</p>
+				<a href="#school-life" class="btn-pill btn-pill--gold">
+					Discover Our Approach <span aria-hidden="true">&rarr;</span>
+				</a>
+			</div>
+
+			<div class="approach-media">
+				<img
+					src="/images/approach-library.jpg"
+					alt="Bright modern library and seminar space at Everest Academy"
+					width="640"
+					height="400"
+				/>
+			</div>
+		</div>
+	</section>
+
+	<!-- 4. Life at Everest Academy -->
+	<section id="school-life" class="life-section">
+		<div class="life-grid">
+			<div class="life-media">
+				<img
+					src="/images/campus-building.jpg"
+					alt="Everest Academy campus building surrounded by green lawns and trees"
+					width="760"
+					height="475"
+				/>
+			</div>
+
+			<div class="life-content-wrap">
+				<div class="life-content">
+					<h2 class="section-title">
+						Life at
+						<br />
+						Everest Academy
+					</h2>
+					<p class="life-body">
+						A vibrant learning environment inside and beyond the classroom.
+					</p>
+					<a href="#updates" class="life-link">
+						Explore School Life <span aria-hidden="true">&rarr;</span>
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- 5. Admissions Banner -->
+	<section id="admissions" class="admissions-section">
+		<div class="container">
+			<div class="admissions-banner">
+				<div class="admissions-watermark" aria-hidden="true">
+					<svg viewBox="0 0 380 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<path d="M20 198L145 32L218 135L278 65L375 198H20Z" stroke="rgba(255,255,255,0.09)" stroke-width="2" stroke-linejoin="round" />
+						<path d="M145 32L178 132L115 198" stroke="rgba(255,255,255,0.07)" stroke-width="1.8" />
+						<path d="M278 65L302 145L250 198" stroke="rgba(255,255,255,0.07)" stroke-width="1.8" />
+					</svg>
+				</div>
+
+				<div class="admissions-inner">
+					<h2 class="admissions-title">Admissions at Everest Academy</h2>
+					<p class="admissions-subtitle">
+						Find out how to start your child's journey with us.
+					</p>
+					{hasExternalForm ? (
+						<a
+							href={admissionsFormUrl!}
+							class="btn-pill btn-pill--gold"
+							target="_blank"
+							rel="noopener"
+						>
+							Start Your Enquiry <span aria-hidden="true">&rarr;</span>
+						</a>
+					) : (
+						<a href="#updates" class="btn-pill btn-pill--gold">
+							Start Your Enquiry <span aria-hidden="true">&rarr;</span>
+						</a>
+					)}
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- 6. News & Updates -->
+	<section id="updates" class="news-section">
+		<div class="container">
+			<div class="news-header">
+				<div class="section-heading-block">
+					<p class="section-eyebrow">LATEST NEWS</p>
+					<div class="eyebrow-rule" aria-hidden="true"></div>
+					<h2 class="section-title">News &amp; Updates</h2>
+				</div>
+				<a href="#updates" class="view-all-link">
+					View All News <span aria-hidden="true">&rarr;</span>
+				</a>
+			</div>
+
+			<div class="news-grid">
+				{updates.map((update) => (
+					<SchoolUpdateCard update={update} />
+				))}
+			</div>
+		</div>
+	</section>
+
+	<style>
+		/* ---- Shared Section Typography ---- */
+		.section-heading-block {
+			text-align: center;
+			margin-bottom: 2.5rem;
+		}
+
+		.section-eyebrow {
+			font-family: var(--font-interface);
+			font-size: var(--fs-metadata);
+			font-weight: 600;
+			letter-spacing: 0.16em;
+			text-transform: uppercase;
+			color: var(--color-gold-text);
+			margin-bottom: 0.5rem;
+		}
+
+		.eyebrow-rule {
+			width: 100%;
+			height: 1px;
+			background: var(--color-border);
+			margin: 0 auto 1.25rem;
+		}
+
+		.section-title {
+			font-family: var(--font-display);
+			font-size: var(--fs-h1);
+			font-weight: 500;
+			line-height: 1.15;
+			color: var(--color-navy);
+		}
+
+		/* ---- 1. Hero ---- */
+		.hero {
+			position: relative;
+			overflow: hidden;
+			min-height: 670px;
+			display: flex;
+			align-items: center;
+			background: #EAECF0;
+		}
+
+		.hero-backdrop {
+			position: absolute;
+			inset: 0;
+			z-index: 0;
+		}
+
+		.hero-bg-img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			object-position: 78% 20%;
+		}
+
+		.hero-scrim {
+			position: absolute;
+			inset: 0;
+			background: linear-gradient(
+				90deg,
+				#EFF0F2 0%,
+				#EFF0F2 30%,
+				rgba(239, 240, 242, 0.86) 46%,
+				rgba(239, 240, 242, 0.14) 68%,
+				rgba(239, 240, 242, 0) 100%
+			);
+		}
+
+		.hero-container {
+			position: relative;
+			z-index: 1;
+			padding-top: 5.5rem;
+			padding-bottom: 5.5rem;
+		}
+
+		.hero-content {
+			max-width: 600px;
+			padding-left: 1.5rem;
+			border-left: 1.5px solid rgba(196, 154, 78, 0.45);
+		}
+
+		.hero-title {
+			font-family: var(--font-display);
+			font-size: var(--fs-display);
+			font-weight: 500;
+			line-height: 1.07;
+			letter-spacing: -0.015em;
+			color: var(--color-navy);
+			margin-bottom: 1.25rem;
+		}
+
+		.hero-subtitle {
+			font-size: 1rem;
+			line-height: 1.55;
+			color: #495466;
+			max-width: 38ch;
+			margin-bottom: 2rem;
+		}
+
+		.hero-actions {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 0.875rem;
+		}
+
+		/* ---- 2. Explore Our Programmes ---- */
+		.programmes-section {
+			background: var(--color-white);
+			padding: 4.25rem 0 4.75rem;
+		}
+
+		.programmes-grid {
+			display: grid;
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			gap: 1.5rem;
+		}
+
+		/* ---- 3. Our Educational Approach ---- */
+		.approach-section {
+			background: var(--color-cream);
+			padding: 4.5rem 0;
+		}
+
+		.approach-grid {
+			display: grid;
+			grid-template-columns: 0.85fr 1.15fr;
+			gap: 3.5rem;
+			align-items: center;
+		}
+
+		.approach-rule {
+			width: 34px;
+			height: 1.5px;
+			background: var(--color-gold);
+			margin: 1rem 0 0;
+		}
+
+		.approach-body {
+			font-size: 0.96875rem;
+			line-height: 1.6;
+			color: var(--color-muted);
+			max-width: 38ch;
+			margin: 1rem 0 1.75rem;
+		}
+
+		.approach-media {
+			border-radius: var(--radius-lg);
+			overflow: hidden;
+			box-shadow: var(--shadow-media);
+			aspect-ratio: 16 / 10;
+		}
+
+		.approach-media img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+
+		/* ---- 4. Life at Everest Academy ---- */
+		.life-section {
+			background: var(--color-white);
+			padding: 4.75rem 0 3.75rem;
+		}
+
+		.life-grid {
+			display: grid;
+			grid-template-columns: 1.18fr 0.82fr;
+			align-items: center;
+			gap: 3.5rem;
+		}
+
+		.life-media {
+			border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+			overflow: hidden;
+			box-shadow: var(--shadow-media);
+			aspect-ratio: 16 / 9.5;
+		}
+
+		.life-media img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+
+		.life-content-wrap {
+			padding-right: max(1.5rem, calc((100vw - var(--container-max)) / 2 + 1.5rem));
+		}
+
+		.life-content {
+			max-width: 380px;
+		}
+
+		.life-body {
+			font-size: 0.96875rem;
+			line-height: 1.6;
+			color: var(--color-muted);
+			margin: 1.125rem 0 1.375rem;
+		}
+
+		.life-link {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.45rem;
+			font-size: 0.875rem;
+			font-weight: 600;
+			color: var(--color-navy);
+		}
+
+		.life-link:hover {
+			color: var(--color-gold-text);
+		}
+
+		/* ---- 5. Admissions Banner ---- */
+		.admissions-section {
+			background: var(--color-white);
+			padding: 1.25rem 0 4.5rem;
+		}
+
+		.admissions-banner {
+			position: relative;
+			background: linear-gradient(135deg, #0D223D 0%, #132B4B 100%);
+			border-radius: var(--radius-xl);
+			padding: 3.5rem 4rem;
+			overflow: hidden;
+			box-shadow: 0 16px 36px rgba(10, 27, 49, 0.16);
+		}
+
+		.admissions-watermark {
+			position: absolute;
+			right: 1.5rem;
+			bottom: -0.5rem;
+			width: 380px;
+			pointer-events: none;
+		}
+
+		.admissions-inner {
+			position: relative;
+			z-index: 1;
+			max-width: 560px;
+		}
+
+		.admissions-title {
+			font-family: var(--font-display);
+			font-size: clamp(1.75rem, 2.8vw, 2.15rem);
+			font-weight: 500;
+			color: var(--color-white);
+			margin-bottom: 0.625rem;
+		}
+
+		.admissions-subtitle {
+			font-size: 0.96875rem;
+			color: rgba(255, 255, 255, 0.82);
+			margin-bottom: 1.75rem;
+		}
+
+		/* ---- 6. News & Updates ---- */
+		.news-section {
+			background: var(--color-cream);
+			padding: 4.5rem 0 5rem;
+		}
+
+		.news-header {
+			position: relative;
+			margin-bottom: 2.5rem;
+		}
+
+		.news-header .section-heading-block {
+			margin-bottom: 0;
+		}
+
+		.view-all-link {
+			position: absolute;
+			right: 0;
+			bottom: 0.35rem;
+			display: inline-flex;
+			align-items: center;
+			gap: 0.4rem;
+			font-size: 0.8125rem;
+			font-weight: 600;
+			color: var(--color-navy);
+		}
+
+		.view-all-link:hover {
+			color: var(--color-gold-text);
+		}
+
+		.news-grid {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 1.75rem;
+		}
+
+		/* ---- Responsive ---- */
+		@media (max-width: 1024px) {
+			.programmes-grid {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
+
+			.approach-grid,
+			.life-grid {
+				gap: 2.25rem;
+			}
+		}
+
+		@media (max-width: 900px) {
+			.hero {
+				min-height: auto;
+				flex-direction: column;
+				background: #EFF0F2;
+			}
+
+			.hero-backdrop {
+				position: relative;
+				height: 280px;
+				width: 100%;
+			}
+
+			.hero-bg-img {
+				object-position: 75% 15%;
+			}
+
+			.hero-scrim {
+				background: linear-gradient(
+					180deg,
+					rgba(239, 240, 242, 0) 55%,
+					#EFF0F2 100%
+				);
+			}
+
+			.hero-container {
+				padding-top: 2rem;
+				padding-bottom: 3rem;
+			}
+
+			.approach-grid,
+			.life-grid {
+				grid-template-columns: 1fr;
+			}
+
+			.life-media {
+				border-radius: var(--radius-lg);
+				margin: 0 var(--container-padding);
+			}
+
+			.life-content-wrap {
+				padding: 0 var(--container-padding);
+			}
+
+			.news-grid {
+				grid-template-columns: 1fr;
+			}
+
+			.view-all-link {
+				position: static;
+				justify-content: center;
+				display: flex;
+				margin-top: 0.875rem;
+			}
+		}
+
+		@media (max-width: 640px) {
+			.programmes-grid {
+				grid-template-columns: 1fr;
+			}
+
+			.admissions-banner {
+				padding: 2.5rem 1.75rem;
+			}
+
+			.admissions-watermark {
+				width: 240px;
+				opacity: 0.65;
+			}
+		}
+	</style>
+</BaseLayout>

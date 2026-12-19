@@ -28,7 +28,7 @@ export const programmes: Programme[] = [
     stage: "Second stage",
     description: "Building strong foundations for the future.",
     image: "/images/prog-primary.jpg",
-    imageAlt: "Cambridge Primary student writing in a notebook at a wooden desk",
+    imageAlt: "Primary classroom with hanging artwork, a basket of toys and an easel",
     link: "#admissions",
   },
   {
@@ -37,7 +37,7 @@ export const programmes: Programme[] = [
     stage: "Third stage",
     description: "Developing skills for what's next.",
     image: "/images/prog-igcse.jpg",
-    imageAlt: "IGCSE student studying with textbooks in the school library",
+    imageAlt: "Secondary student in school uniform smiling outside the school building",
     link: "#admissions",
   },
   {

@@ -18,7 +18,7 @@ export const updates: SchoolUpdate[] = [
     title: "A new chapter begins",
     description: "Stay informed with the latest school news and events.",
     image: "/images/news-books.jpg",
-    imageAlt: "Stack of hardcover books resting on a sunlit wooden desk",
+    imageAlt: "Open books on a wooden library desk",
     link: "#admissions",
   },
   {
@@ -26,7 +26,7 @@ export const updates: SchoolUpdate[] = [
     title: "School community in action",
     description: "Discover moments from our vibrant school life.",
     image: "/images/news-field.jpg",
-    imageAlt: "Green campus sports pitch and school buildings framed by trees",
+    imageAlt: "Brick school building with a tree in front",
     link: "#school-life",
   },
   {
@@ -34,7 +34,7 @@ export const updates: SchoolUpdate[] = [
     title: "Learning without limits",
     description: "Our commitment to holistic education.",
     image: "/images/news-shelves.jpg",
-    imageAlt: "Warm wooden library bookshelves lined with hardcover books",
+    imageAlt: "Tall wooden library shelves lined with books",
     link: "#approach",
   },
 ];

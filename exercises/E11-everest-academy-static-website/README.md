@@ -29,15 +29,22 @@ and **A-Level**.
 
 The homepage follows the section order below:
 
-1. **Editorial hero** — school identity, headline, primary CTAs.
-2. **About Everest Academy** — brief institutional introduction.
-3. **Programme pathways** — Early Years → Cambridge Primary → IGCSE → A-Level
-   presented as a continuous progression journey.
-4. **Educational approach** — hidden until approved content is available.
-5. **School life** — learning environment overview (details pending confirmation).
-6. **Admissions** — process steps and prominent enquiry CTA.
-7. **School news** — hidden until approved content is available.
-8. **Institutional footer** — navigation, programme links, copyright.
+1. **Hero** — navy split layout: headline, one-line summary, admissions and
+   programmes actions, student photograph.
+2. **About Everest Academy** — a single plain statement of what the school is,
+   with a note that programme details are pending confirmation.
+3. **Programme pathway** — Early Years → Cambridge Primary → IGCSE → A-Level
+   drawn as a rising ascent: numbered stage markers step upward left to right,
+   joined by a gold ridge line (a vertical climb on narrow screens). This is the
+   page's one signature element; the rest is deliberately quiet.
+4. **Educational approach** — rendered only when `approach.ts` has entries.
+5. **School life** — full-width campus image with an overlapping text panel
+   (details pending confirmation).
+6. **Admissions** — four numbered process steps. The enquiry button appears
+   only when `PUBLIC_ADMISSIONS_FORM_URL` is set; otherwise a pending notice is
+   shown instead of a dead link.
+7. **School news** — rendered only when `updates.ts` has entries.
+8. **Institutional footer** — programme and section links, copyright.
 
 ## Technology stack
 
@@ -126,14 +133,16 @@ everesr academy/
   skip-to-content link, Navigation, main slot, Footer.
 - **Navigation.astro** — sticky minimal header with wordmark, desktop links,
   accessible mobile toggle (aria-expanded/controls, Escape to close, closes after
-  selection), visible focus states. The "School Updates" link renders only when
-  approved update content exists.
-- **ProgrammeCard.astro** — card accepting a `Programme` prop (name, stage,
-  description, link).
-- **SchoolUpdateCard.astro** — card for a school update (title, date,
-  description, link).
-- **Footer.astro** — wordmark, explore/programmes/admissions links, attribution,
-  copyright. Contact and social links render only when verified info is supplied.
+  selection), visible focus states. The "Our approach" and "News" links render
+  only when approved approach / update content exists.
+- **ProgrammeCard.astro** — one stage of the programme pathway. Accepts a
+  `Programme` prop plus optional `step` (marker number) and `last` (final stage,
+  no connector to a next stage).
+- **SchoolUpdateCard.astro** — text-first news item (title, optional date,
+  description, link) with a small thumbnail.
+- **Footer.astro** — wordmark, programme links (generated from
+  `programmes.ts`), school section links, admissions link, copyright. No social,
+  contact, privacy or terms links are shown until verified destinations exist.
 
 ## Content management
 
@@ -187,7 +196,15 @@ represented with placeholders or the relevant sections are hidden entirely:
 - Staff/faculty profiles, facilities, testimonials
 - School-specific educational philosophy, values and learning outcomes
 - Actual admissions application URL (`PUBLIC_ADMISSIONS_FORM_URL`)
-- Approved school imagery and Open Graph image
+- Approved school imagery and Open Graph image. The originally supplied
+  `prog-primary.jpg`, `prog-igcse.jpg`, `approach-library.jpg`,
+  `campus-building.jpg` and `news-*.jpg` were low-resolution upscales. They have
+  been replaced with crops of the three sharp photographs (`hero-student.jpg`,
+  `prog-early-years.jpg`, `prog-alevel.jpg`), so those subjects repeat across the
+  page. `campus-building.jpg` now shows the library interior, not a campus
+  building; the filename is kept so content references don't change. Replace
+  these with approved, full-resolution school photography when available
+- Social media accounts, privacy policy and terms pages
 
 Where information is unavailable, the site uses controlled placeholders such as
 "Programme details to be confirmed by the school" and the educational approach
@@ -213,12 +230,14 @@ Verified with Google Chrome headless at viewport widths
 - Responsive navigation (mobile toggle, close-after-select, Escape close)
 - Homepage sections render in correct order; unapproved sections (approach,
   updates) hidden until content exists
+- No in-page link points to a missing anchor
 
 ### Screenshots
 
 Saved in `docs/evidence/`:
 
 - `desktop-home.png` — 1440 × 900
+- `desktop-full.png` — 1440, full page
 - `mobile-home.png` — 375 × 812
 
 ### Accessibility

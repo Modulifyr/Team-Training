@@ -1,4 +1,7 @@
 ---
+import { hasApproach } from "../data/approach";
+import { hasUpdates } from "../data/updates";
+
 interface Props {}
 
 const {} = Astro.props;
@@ -38,38 +41,31 @@ const {} = Astro.props;
 					<a href="#hero" class="nav-link" role="menuitem">Home</a>
 				</li>
 				<li role="none">
-					<a href="#programmes" class="nav-link nav-link--dropdown" role="menuitem">
-						Our Programmes
-						<svg viewBox="0 0 12 8" width="10" height="7" fill="none" aria-hidden="true">
-							<path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-						</svg>
-					</a>
+					<a href="#programmes" class="nav-link" role="menuitem">Programmes</a>
 				</li>
-				<li role="none">
-					<a href="#approach" class="nav-link" role="menuitem">Our Approach</a>
-				</li>
+				{hasApproach && (
+					<li role="none">
+						<a href="#approach" class="nav-link" role="menuitem">Our approach</a>
+					</li>
+				)}
 				<li role="none">
 					<a href="#admissions" class="nav-link" role="menuitem">Admissions</a>
 				</li>
-				<li role="none">
-					<a href="#updates" class="nav-link" role="menuitem">News</a>
-				</li>
+				{hasUpdates && (
+					<li role="none">
+						<a href="#updates" class="nav-link" role="menuitem">News</a>
+					</li>
+				)}
 				<li role="none" class="nav-cta-mobile">
 					<a href="#admissions" class="btn-pill btn-pill--gold nav-cta-btn" role="menuitem">
-						Enquire Now
-						<svg viewBox="0 0 12 8" width="10" height="7" fill="none" aria-hidden="true">
-							<path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-						</svg>
+						Enquire now
 					</a>
 				</li>
 			</ul>
 
 			<div class="nav-actions">
 				<a href="#admissions" class="btn-pill btn-pill--gold nav-cta-btn">
-					Enquire Now
-					<svg viewBox="0 0 12 8" width="10" height="7" fill="none" aria-hidden="true">
-						<path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-					</svg>
+					Enquire now
 				</a>
 			</div>
 		</div>

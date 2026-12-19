@@ -3,341 +3,355 @@ import BaseLayout from "../components/BaseLayout.astro";
 import ProgrammeCard from "../components/ProgrammeCard.astro";
 import SchoolUpdateCard from "../components/SchoolUpdateCard.astro";
 import { programmes } from "../data/programmes";
-import { updates } from "../data/updates";
+import { approach, hasApproach } from "../data/approach";
+import { updates, hasUpdates } from "../data/updates";
 import { site, isExternalUrlAllowed } from "../data/site";
 
 const admissionsFormUrl = site.admissionsFormUrl;
 const hasExternalForm = isExternalUrlAllowed(admissionsFormUrl);
+
+const admissionsSteps = [
+	"Choose the programme that fits your child's stage.",
+	"Review the entry requirements for that programme.",
+	"Confirm admissions dates and fees with the school.",
+	"Send your enquiry to the admissions team.",
+];
 ---
 
 <BaseLayout
 	title="Home"
-	description="Everest Academy offers a world-class education from early years through to A-Level."
+	description="Everest Academy offers a continuous pathway from Early Years through Cambridge Primary, IGCSE and A-Level."
 >
-	<!-- 1. Hero Section -->
+	<!-- 1. Hero -->
 	<section id="hero" class="hero">
-		<div class="hero-backdrop" aria-hidden="true">
-			<img
-				src="/images/hero-student.jpg"
-				alt=""
-				class="hero-bg-img"
-			/>
-			<div class="hero-scrim"></div>
-		</div>
-
-		<div class="container hero-container">
-			<div class="hero-content">
-				<h1 class="hero-title">
-					Discover a pathway
-					<br />
-					for every stage
-					<br />
-					of learning.
-				</h1>
-
+		<div class="hero-grid">
+			<div class="hero-copy">
+				<h1 class="hero-title">A pathway for every stage of learning.</h1>
 				<p class="hero-subtitle">
-					Everest Academy offers a world-class education
-					from early years through to A-Level.
+					Four connected programmes at Everest Academy, from Early Years
+					through to <span class="nowrap">A-Level</span>.
 				</p>
-
 				<div class="hero-actions">
-					<a href="#admissions" class="btn-pill btn-pill--gold">
-						Explore Admissions <span aria-hidden="true">&rarr;</span>
-					</a>
-					<a href="#programmes" class="btn-pill btn-pill--outline">
-						Explore Programmes
-					</a>
+					<a href="#admissions" class="btn-pill btn-pill--gold">Explore admissions</a>
+					<a href="#programmes" class="btn-pill hero-btn-secondary">See the programmes</a>
 				</div>
 			</div>
-		</div>
-	</section>
 
-	<!-- 2. Explore Our Programmes -->
-	<section id="programmes" class="programmes-section">
-		<div class="container">
-			<div class="section-heading-block">
-				<p class="section-eyebrow">OUR PROGRAMMES</p>
-				<div class="eyebrow-rule" aria-hidden="true"></div>
-				<h2 class="section-title">Explore Our Programmes</h2>
-			</div>
-
-			<div class="programmes-grid">
-				{programmes.map((programme) => (
-					<ProgrammeCard programme={programme} />
-				))}
-			</div>
-		</div>
-	</section>
-
-	<!-- 3. Our Educational Approach -->
-	<section id="approach" class="approach-section">
-		<div class="container approach-grid">
-			<div class="approach-content">
-				<h2 class="section-title">
-					Our Educational
-					<br />
-					Approach
-				</h2>
-				<div class="approach-rule" aria-hidden="true"></div>
-				<p class="approach-body">
-					At Everest Academy, we combine academic excellence with a
-					supportive, inclusive community.
-				</p>
-				<a href="#school-life" class="btn-pill btn-pill--gold">
-					Discover Our Approach <span aria-hidden="true">&rarr;</span>
-				</a>
-			</div>
-
-			<div class="approach-media">
+			<div class="hero-media">
 				<img
-					src="/images/approach-library.jpg"
-					alt="Bright modern library and seminar space at Everest Academy"
-					width="640"
-					height="400"
+					src="/images/hero-student.jpg"
+					alt="Everest Academy student in school uniform outside the school building"
+					width="900"
+					height="1100"
+					fetchpriority="high"
 				/>
 			</div>
 		</div>
 	</section>
 
-	<!-- 4. Life at Everest Academy -->
-	<section id="school-life" class="life-section">
-		<div class="life-grid">
+	<!-- 2. About -->
+	<section id="about" class="about">
+		<div class="container about-grid">
+			<h2 class="visually-hidden">About Everest Academy</h2>
+			<p class="about-statement">
+				Everest Academy is an independent school offering one continuous
+				pathway, from a child's first classroom to their A-Level years.
+			</p>
+			<p class="about-note">
+				Families can follow the full route or join at the stage that suits
+				their child. Ages, entry points and curriculum details for each
+				programme will be confirmed by the school.
+			</p>
+		</div>
+	</section>
+
+	<!-- 3. Programme pathway -->
+	<section id="programmes" class="pathway">
+		<div class="container">
+			<div class="pathway-head">
+				<h2 class="section-title">From first steps to A-Level</h2>
+				<p class="section-intro">
+					Each stage builds on the one before it, so moving up feels like
+					the next step rather than a new start.
+				</p>
+			</div>
+
+			<div class="pathway-grid">
+				{programmes.map((programme, i) => (
+					<ProgrammeCard
+						programme={programme}
+						step={i + 1}
+						last={i === programmes.length - 1}
+					/>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<!-- 4. Educational approach (only with approved content) -->
+	{hasApproach && (
+		<section id="approach" class="approach">
+			<div class="container approach-grid">
+				<div class="approach-media">
+					<img
+						src="/images/approach-library.jpg"
+						alt="Student taking notes beside open books on a library desk"
+						width="592"
+						height="444"
+						loading="lazy"
+					/>
+				</div>
+				<div class="approach-copy">
+					<h2 class="section-title">Our approach</h2>
+					<dl class="approach-list">
+						{approach.map((item) => (
+							<div class="approach-item">
+								<dt>{item.heading}</dt>
+								<dd>{item.body}</dd>
+							</div>
+						))}
+					</dl>
+				</div>
+			</div>
+		</section>
+	)}
+
+	<!-- 5. School life -->
+	<section id="school-life" class="life">
+		<div class="container life-grid">
+			<div class="life-panel">
+				<h2 class="life-title">Life at Everest Academy</h2>
+				<p>
+					Learning continues beyond the classroom. Details of activities,
+					facilities and the school day will be shared once confirmed by
+					the school.
+				</p>
+			</div>
 			<div class="life-media">
 				<img
 					src="/images/campus-building.jpg"
-					alt="Everest Academy campus building surrounded by green lawns and trees"
-					width="760"
-					height="475"
+					alt="Library with tall wooden shelves, brass reading lamps and arched windows"
+					width="437"
+					height="583"
+					loading="lazy"
 				/>
 			</div>
+		</div>
+	</section>
 
-			<div class="life-content-wrap">
-				<div class="life-content">
-					<h2 class="section-title">
-						Life at
-						<br />
-						Everest Academy
-					</h2>
-					<p class="life-body">
-						A vibrant learning environment inside and beyond the classroom.
-					</p>
-					<a href="#updates" class="life-link">
-						Explore School Life <span aria-hidden="true">&rarr;</span>
+	<!-- 6. Admissions -->
+	<section id="admissions" class="admissions">
+		<div class="container admissions-grid">
+			<div class="admissions-copy">
+				<h2 class="admissions-title">Starting an admissions enquiry</h2>
+				<p class="admissions-intro">
+					Parents and guardians can enquire about any of the four
+					programmes through one admissions route.
+				</p>
+
+				{hasExternalForm ? (
+					<a
+						href={admissionsFormUrl!}
+						class="btn-pill btn-pill--gold"
+						target="_blank"
+						rel="noopener"
+					>
+						Open the enquiry form
 					</a>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- 5. Admissions Banner -->
-	<section id="admissions" class="admissions-section">
-		<div class="container">
-			<div class="admissions-banner">
-				<div class="admissions-watermark" aria-hidden="true">
-					<svg viewBox="0 0 380 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-						<path d="M20 198L145 32L218 135L278 65L375 198H20Z" stroke="rgba(255,255,255,0.09)" stroke-width="2" stroke-linejoin="round" />
-						<path d="M145 32L178 132L115 198" stroke="rgba(255,255,255,0.07)" stroke-width="1.8" />
-						<path d="M278 65L302 145L250 198" stroke="rgba(255,255,255,0.07)" stroke-width="1.8" />
-					</svg>
-				</div>
-
-				<div class="admissions-inner">
-					<h2 class="admissions-title">Admissions at Everest Academy</h2>
-					<p class="admissions-subtitle">
-						Find out how to start your child's journey with us.
+				) : (
+					<p class="admissions-pending">
+						The online enquiry form will appear here once the school has
+						approved it.
 					</p>
-					{hasExternalForm ? (
-						<a
-							href={admissionsFormUrl!}
-							class="btn-pill btn-pill--gold"
-							target="_blank"
-							rel="noopener"
-						>
-							Start Your Enquiry <span aria-hidden="true">&rarr;</span>
-						</a>
-					) : (
-						<a href="#updates" class="btn-pill btn-pill--gold">
-							Start Your Enquiry <span aria-hidden="true">&rarr;</span>
-						</a>
-					)}
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- 6. News & Updates -->
-	<section id="updates" class="news-section">
-		<div class="container">
-			<div class="news-header">
-				<div class="section-heading-block">
-					<p class="section-eyebrow">LATEST NEWS</p>
-					<div class="eyebrow-rule" aria-hidden="true"></div>
-					<h2 class="section-title">News &amp; Updates</h2>
-				</div>
-				<a href="#updates" class="view-all-link">
-					View All News <span aria-hidden="true">&rarr;</span>
-				</a>
+				)}
 			</div>
 
-			<div class="news-grid">
-				{updates.map((update) => (
-					<SchoolUpdateCard update={update} />
+			<ol class="admissions-steps">
+				{admissionsSteps.map((step) => (
+					<li>{step}</li>
 				))}
-			</div>
+			</ol>
 		</div>
 	</section>
+
+	<!-- 7. School news (only with approved content) -->
+	{hasUpdates && (
+		<section id="updates" class="news">
+			<div class="container">
+				<h2 class="section-title news-title">School news</h2>
+				<div class="news-grid">
+					{updates.map((update) => (
+						<SchoolUpdateCard update={update} />
+					))}
+				</div>
+			</div>
+		</section>
+	)}
 
 	<style>
-		/* ---- Shared Section Typography ---- */
-		.section-heading-block {
-			text-align: center;
-			margin-bottom: 2.5rem;
-		}
-
-		.section-eyebrow {
-			font-family: var(--font-interface);
-			font-size: var(--fs-metadata);
-			font-weight: 600;
-			letter-spacing: 0.16em;
-			text-transform: uppercase;
-			color: var(--color-gold-text);
-			margin-bottom: 0.5rem;
-		}
-
-		.eyebrow-rule {
-			width: 100%;
+		.visually-hidden {
+			position: absolute;
+			width: 1px;
 			height: 1px;
-			background: var(--color-border);
-			margin: 0 auto 1.25rem;
+			margin: -1px;
+			overflow: hidden;
+			clip: rect(0 0 0 0);
+			white-space: nowrap;
+		}
+
+		.nowrap {
+			white-space: nowrap;
 		}
 
 		.section-title {
-			font-family: var(--font-display);
 			font-size: var(--fs-h1);
-			font-weight: 500;
-			line-height: 1.15;
-			color: var(--color-navy);
+		}
+
+		.section-intro {
+			font-size: 1rem;
+			line-height: 1.6;
+			max-width: 46ch;
 		}
 
 		/* ---- 1. Hero ---- */
 		.hero {
-			position: relative;
-			overflow: hidden;
-			min-height: 670px;
+			background: var(--color-navy);
+			color: var(--color-white);
+		}
+
+		.hero-grid {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+			min-height: min(640px, calc(100vh - 76px));
+		}
+
+		.hero-copy {
 			display: flex;
-			align-items: center;
-			background: #EAECF0;
-		}
-
-		.hero-backdrop {
-			position: absolute;
-			inset: 0;
-			z-index: 0;
-		}
-
-		.hero-bg-img {
-			width: 100%;
-			height: 100%;
-			object-fit: cover;
-			object-position: 78% 20%;
-		}
-
-		.hero-scrim {
-			position: absolute;
-			inset: 0;
-			background: linear-gradient(
-				90deg,
-				#EFF0F2 0%,
-				#EFF0F2 30%,
-				rgba(239, 240, 242, 0.86) 46%,
-				rgba(239, 240, 242, 0.14) 68%,
-				rgba(239, 240, 242, 0) 100%
-			);
-		}
-
-		.hero-container {
-			position: relative;
-			z-index: 1;
-			padding-top: 5.5rem;
-			padding-bottom: 5.5rem;
-		}
-
-		.hero-content {
-			max-width: 600px;
-			padding-left: 1.5rem;
-			border-left: 1.5px solid rgba(196, 154, 78, 0.45);
+			flex-direction: column;
+			justify-content: center;
+			padding: 5rem 4rem 5rem
+				max(var(--container-padding), calc((100vw - var(--container-max)) / 2 + var(--container-padding)));
 		}
 
 		.hero-title {
-			font-family: var(--font-display);
-			font-size: var(--fs-display);
-			font-weight: 500;
-			line-height: 1.07;
-			letter-spacing: -0.015em;
-			color: var(--color-navy);
-			margin-bottom: 1.25rem;
+			font-size: clamp(2.75rem, 5.4vw, 4.75rem);
+			line-height: 1.02;
+			letter-spacing: -0.02em;
+			color: var(--color-white);
+			max-width: 11ch;
+			margin-bottom: 1.5rem;
 		}
 
 		.hero-subtitle {
-			font-size: 1rem;
-			line-height: 1.55;
-			color: #495466;
-			max-width: 38ch;
-			margin-bottom: 2rem;
+			font-size: 1.0625rem;
+			line-height: 1.6;
+			color: rgba(255, 255, 255, 0.8);
+			max-width: 36ch;
+			margin-bottom: 2.25rem;
 		}
 
 		.hero-actions {
 			display: flex;
 			flex-wrap: wrap;
-			align-items: center;
-			gap: 0.875rem;
+			gap: 0.75rem;
 		}
 
-		/* ---- 2. Explore Our Programmes ---- */
-		.programmes-section {
-			background: var(--color-white);
-			padding: 4.25rem 0 4.75rem;
+		.hero-btn-secondary {
+			border-color: rgba(255, 255, 255, 0.45);
+			color: var(--color-white);
 		}
 
-		.programmes-grid {
+		.hero-btn-secondary:hover {
+			border-color: var(--color-white);
+			background: rgba(255, 255, 255, 0.08);
+		}
+
+		.hero-media {
+			position: relative;
+		}
+
+		.hero-media img {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			object-position: 72% 22%;
+		}
+
+		/* ---- 2. About ---- */
+		.about {
+			padding: 6rem 0 5rem;
+		}
+
+		.about-grid {
+			display: grid;
+			grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+			gap: 4rem;
+			align-items: end;
+		}
+
+		.about-statement {
+			font-family: var(--font-display);
+			font-size: clamp(1.625rem, 2.7vw, 2.375rem);
+			line-height: 1.25;
+			color: var(--color-navy);
+			max-width: 26ch;
+		}
+
+		.about-note {
+			font-size: 0.9375rem;
+			line-height: 1.65;
+			max-width: 38ch;
+			padding-left: 1.25rem;
+			border-left: 2px solid var(--color-gold);
+		}
+
+		/* ---- 3. Pathway ---- */
+		.pathway {
+			background: var(--color-cream);
+			padding: 5.5rem 0 6rem;
+		}
+
+		.pathway-head {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: space-between;
+			align-items: end;
+			gap: 1rem 3rem;
+			margin-bottom: 3.5rem;
+		}
+
+		.pathway-grid {
+			--gap: 2rem;
+			--rise: 4.5rem;
 			display: grid;
 			grid-template-columns: repeat(4, minmax(0, 1fr));
-			gap: 1.5rem;
+			gap: var(--gap);
+			align-items: start;
 		}
 
-		/* ---- 3. Our Educational Approach ---- */
-		.approach-section {
-			background: var(--color-cream);
-			padding: 4.5rem 0;
+		/* Each stage sits one "rise" higher than the one before it. */
+		.pathway-grid > :global(:nth-child(1)) { margin-top: calc(var(--rise) * 3); }
+		.pathway-grid > :global(:nth-child(2)) { margin-top: calc(var(--rise) * 2); }
+		.pathway-grid > :global(:nth-child(3)) { margin-top: var(--rise); }
+
+		/* ---- 4. Approach ---- */
+		.approach {
+			padding: 6rem 0;
 		}
 
 		.approach-grid {
 			display: grid;
-			grid-template-columns: 0.85fr 1.15fr;
-			gap: 3.5rem;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			gap: 4.5rem;
 			align-items: center;
 		}
 
-		.approach-rule {
-			width: 34px;
-			height: 1.5px;
-			background: var(--color-gold);
-			margin: 1rem 0 0;
-		}
-
-		.approach-body {
-			font-size: 0.96875rem;
-			line-height: 1.6;
-			color: var(--color-muted);
-			max-width: 38ch;
-			margin: 1rem 0 1.75rem;
-		}
-
 		.approach-media {
-			border-radius: var(--radius-lg);
+			aspect-ratio: 4 / 3;
+			border-radius: var(--radius-sm);
 			overflow: hidden;
-			box-shadow: var(--shadow-media);
-			aspect-ratio: 16 / 10;
 		}
 
 		.approach-media img {
@@ -346,24 +360,50 @@ const hasExternalForm = isExternalUrlAllowed(admissionsFormUrl);
 			object-fit: cover;
 		}
 
-		/* ---- 4. Life at Everest Academy ---- */
-		.life-section {
-			background: var(--color-white);
-			padding: 4.75rem 0 3.75rem;
+		.approach-list {
+			margin: 2rem 0 0;
+		}
+
+		.approach-item {
+			padding: 1.25rem 0;
+			border-top: 1px solid var(--color-border);
+		}
+
+		.approach-item:last-child {
+			border-bottom: 1px solid var(--color-border);
+		}
+
+		.approach-item dt {
+			font-family: var(--font-display);
+			font-size: 1.375rem;
+			color: var(--color-navy);
+			margin-bottom: 0.25rem;
+		}
+
+		.approach-item dd {
+			margin: 0;
+			color: var(--color-muted);
+		}
+
+		/* ---- 5. School life ---- */
+		/* Contained layout: the sharpest available source is ~440px wide,
+		   so the photo is kept near its native size. */
+		.life {
+			background: var(--color-cream);
+			padding: 6rem 0;
 		}
 
 		.life-grid {
 			display: grid;
-			grid-template-columns: 1.18fr 0.82fr;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+			gap: 4.5rem;
 			align-items: center;
-			gap: 3.5rem;
 		}
 
 		.life-media {
-			border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+			aspect-ratio: 3 / 4;
+			border-radius: var(--radius-sm);
 			overflow: hidden;
-			box-shadow: var(--shadow-media);
-			aspect-ratio: 16 / 9.5;
 		}
 
 		.life-media img {
@@ -372,194 +412,193 @@ const hasExternalForm = isExternalUrlAllowed(admissionsFormUrl);
 			object-fit: cover;
 		}
 
-		.life-content-wrap {
-			padding-right: max(1.5rem, calc((100vw - var(--container-max)) / 2 + 1.5rem));
+		.life-panel {
+			max-width: 34rem;
+			padding-top: 1.75rem;
+			border-top: 3px solid var(--color-gold);
 		}
 
-		.life-content {
-			max-width: 380px;
+		.life-title {
+			font-size: var(--fs-h1);
+			margin-bottom: 1rem;
 		}
 
-		.life-body {
-			font-size: 0.96875rem;
-			line-height: 1.6;
-			color: var(--color-muted);
-			margin: 1.125rem 0 1.375rem;
+		/* ---- 6. Admissions ---- */
+		.admissions {
+			background: var(--color-navy-dark);
+			color: var(--color-white);
+			padding: 6rem 0;
 		}
 
-		.life-link {
-			display: inline-flex;
-			align-items: center;
-			gap: 0.45rem;
-			font-size: 0.875rem;
-			font-weight: 600;
-			color: var(--color-navy);
-		}
-
-		.life-link:hover {
-			color: var(--color-gold-text);
-		}
-
-		/* ---- 5. Admissions Banner ---- */
-		.admissions-section {
-			background: var(--color-white);
-			padding: 1.25rem 0 4.5rem;
-		}
-
-		.admissions-banner {
-			position: relative;
-			background: linear-gradient(135deg, #0D223D 0%, #132B4B 100%);
-			border-radius: var(--radius-xl);
-			padding: 3.5rem 4rem;
-			overflow: hidden;
-			box-shadow: 0 16px 36px rgba(10, 27, 49, 0.16);
-		}
-
-		.admissions-watermark {
-			position: absolute;
-			right: 1.5rem;
-			bottom: -0.5rem;
-			width: 380px;
-			pointer-events: none;
-		}
-
-		.admissions-inner {
-			position: relative;
-			z-index: 1;
-			max-width: 560px;
+		.admissions-grid {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			gap: 4.5rem;
+			align-items: start;
 		}
 
 		.admissions-title {
-			font-family: var(--font-display);
-			font-size: clamp(1.75rem, 2.8vw, 2.15rem);
-			font-weight: 500;
+			font-size: var(--fs-h1);
 			color: var(--color-white);
-			margin-bottom: 0.625rem;
+			margin-bottom: 1rem;
 		}
 
-		.admissions-subtitle {
-			font-size: 0.96875rem;
-			color: rgba(255, 255, 255, 0.82);
-			margin-bottom: 1.75rem;
+		.admissions-intro {
+			color: rgba(255, 255, 255, 0.8);
+			max-width: 40ch;
+			margin-bottom: 2rem;
 		}
 
-		/* ---- 6. News & Updates ---- */
-		.news-section {
-			background: var(--color-cream);
-			padding: 4.5rem 0 5rem;
+		.admissions-pending {
+			font-size: var(--fs-small);
+			color: rgba(255, 255, 255, 0.72);
+			max-width: 40ch;
+			padding: 1rem 1.25rem;
+			border: 1px dashed rgba(255, 255, 255, 0.3);
+			border-radius: var(--radius-sm);
 		}
 
-		.news-header {
-			position: relative;
+		.admissions-steps {
+			list-style: none;
+			counter-reset: step;
+			margin: 0;
+			padding: 0;
+		}
+
+		.admissions-steps li {
+			counter-increment: step;
+			display: grid;
+			grid-template-columns: 3rem 1fr;
+			align-items: baseline;
+			padding: 1.25rem 0;
+			border-top: 1px solid rgba(255, 255, 255, 0.14);
+			font-size: 1.0625rem;
+			color: rgba(255, 255, 255, 0.9);
+		}
+
+		.admissions-steps li:last-child {
+			border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+		}
+
+		.admissions-steps li::before {
+			content: counter(step);
+			font-family: var(--font-display);
+			font-size: 1.75rem;
+			line-height: 1;
+			color: var(--color-gold);
+		}
+
+		/* ---- 7. News ---- */
+		.news {
+			padding: 6rem 0;
+		}
+
+		.news-title {
 			margin-bottom: 2.5rem;
-		}
-
-		.news-header .section-heading-block {
-			margin-bottom: 0;
-		}
-
-		.view-all-link {
-			position: absolute;
-			right: 0;
-			bottom: 0.35rem;
-			display: inline-flex;
-			align-items: center;
-			gap: 0.4rem;
-			font-size: 0.8125rem;
-			font-weight: 600;
-			color: var(--color-navy);
-		}
-
-		.view-all-link:hover {
-			color: var(--color-gold-text);
 		}
 
 		.news-grid {
 			display: grid;
 			grid-template-columns: repeat(3, minmax(0, 1fr));
-			gap: 1.75rem;
+			gap: 2rem;
 		}
 
 		/* ---- Responsive ---- */
-		@media (max-width: 1024px) {
-			.programmes-grid {
-				grid-template-columns: repeat(2, minmax(0, 1fr));
-			}
-
-			.approach-grid,
-			.life-grid {
-				gap: 2.25rem;
+		@media (max-width: 1100px) {
+			.pathway-grid {
+				--rise: 3rem;
+				--gap: 1.5rem;
 			}
 		}
 
 		@media (max-width: 900px) {
-			.hero {
-				min-height: auto;
-				flex-direction: column;
-				background: #EFF0F2;
+			.hero-grid {
+				grid-template-columns: 1fr;
+				min-height: 0;
 			}
 
-			.hero-backdrop {
-				position: relative;
-				height: 280px;
-				width: 100%;
+			.hero-media {
+				order: -1;
+				height: 340px;
 			}
 
-			.hero-bg-img {
-				object-position: 75% 15%;
+			.hero-copy {
+				padding: 2.75rem var(--container-padding) 3.5rem;
 			}
 
-			.hero-scrim {
-				background: linear-gradient(
-					180deg,
-					rgba(239, 240, 242, 0) 55%,
-					#EFF0F2 100%
-				);
+			.about {
+				padding: 4rem 0 3.5rem;
 			}
 
-			.hero-container {
-				padding-top: 2rem;
-				padding-bottom: 3rem;
-			}
-
+			.about-grid,
 			.approach-grid,
+			.admissions-grid {
+				grid-template-columns: 1fr;
+				gap: 2rem;
+			}
+
+			.pathway,
+			.approach,
+			.admissions,
+			.news {
+				padding: 4rem 0;
+			}
+
+			/* Pathway becomes a vertical climb with a line down the markers. */
+			.pathway-grid {
+				grid-template-columns: 1fr;
+				gap: 2.5rem;
+				padding-left: 3.75rem;
+				position: relative;
+			}
+
+			.pathway-grid::before {
+				content: "";
+				position: absolute;
+				left: 1.25rem;
+				top: 1.25rem;
+				bottom: 1.25rem;
+				width: 1.5px;
+				background: var(--color-gold);
+			}
+
+			.pathway-grid > :global(*) {
+				margin-top: 0 !important;
+			}
+
+			.pathway-grid :global(.stage-marker) {
+				position: absolute;
+				left: -3.75rem;
+				top: 0;
+			}
+
+			.pathway-grid :global(.stage-connector) {
+				display: none;
+			}
+
+			.life {
+				padding: 4rem 0;
+			}
+
 			.life-grid {
 				grid-template-columns: 1fr;
+				gap: 2rem;
 			}
 
 			.life-media {
-				border-radius: var(--radius-lg);
-				margin: 0 var(--container-padding);
-			}
-
-			.life-content-wrap {
-				padding: 0 var(--container-padding);
+				max-width: 400px;
+				aspect-ratio: 4 / 3;
 			}
 
 			.news-grid {
 				grid-template-columns: 1fr;
-			}
-
-			.view-all-link {
-				position: static;
-				justify-content: center;
-				display: flex;
-				margin-top: 0.875rem;
+				gap: 2.5rem;
 			}
 		}
 
-		@media (max-width: 640px) {
-			.programmes-grid {
-				grid-template-columns: 1fr;
-			}
-
-			.admissions-banner {
-				padding: 2.5rem 1.75rem;
-			}
-
-			.admissions-watermark {
-				width: 240px;
-				opacity: 0.65;
+		@media (min-width: 560px) and (max-width: 900px) {
+			.news-grid {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
 			}
 		}
 	</style>

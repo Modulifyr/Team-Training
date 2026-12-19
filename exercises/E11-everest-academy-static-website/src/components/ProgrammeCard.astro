@@ -3,124 +3,133 @@ import type { Programme } from "../data/programmes";
 
 interface Props {
   programme: Programme;
+  /** Position in the pathway (1-based). Shown as the stage marker. */
+  step?: number;
+  /** Whether this is the final stage (no connector to a next stage). */
+  last?: boolean;
 }
 
-const { programme } = Astro.props;
+const { programme, step, last = false } = Astro.props;
 ---
 
 <article
 	id={`programme-${programme.slug}`}
-	class="programme-card"
+	class:list={["stage", { "stage--last": last }]}
 	aria-labelledby={`programme-${programme.slug}-title`}
 >
-	<div class="programme-media">
+	{step !== undefined && (
+		<div class="stage-marker" aria-hidden="true">
+			<span>{step}</span>
+		</div>
+	)}
+	{step !== undefined && !last && (
+		<svg class="stage-connector" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+			<line x1="0" y1="100" x2="100" y2="0" vector-effect="non-scaling-stroke" />
+		</svg>
+	)}
+
+	<div class="stage-media">
 		<img
 			src={programme.image}
 			alt={programme.imageAlt}
 			width="480"
-			height="300"
+			height="360"
+			loading="lazy"
 		/>
 	</div>
 
-	<div class="programme-body">
-		<h3 class="programme-title" id={`programme-${programme.slug}-title`}>
-			{programme.name}
-		</h3>
-
-		<p class="programme-description">{programme.description}</p>
-
-		<div class="programme-footer">
-			<a href={programme.link || "#admissions"} class="programme-link">
-				<span>Learn more</span>
-				<span class="programme-arrow" aria-hidden="true">&rarr;</span>
-			</a>
-		</div>
-	</div>
+	<h3 class="stage-title" id={`programme-${programme.slug}-title`}>
+		{programme.name}
+	</h3>
+	<p class="stage-description">{programme.description}</p>
+	<a href={programme.link || "#admissions"} class="stage-link">
+		Ask about {programme.name}
+	</a>
 </article>
 
 <style>
-	.programme-card {
+	.stage {
+		--marker: 2.5rem;
+		position: relative;
 		display: flex;
 		flex-direction: column;
-		background: var(--color-white);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-md);
+	}
+
+	.stage-marker {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		place-items: center;
+		width: var(--marker);
+		height: var(--marker);
+		margin-bottom: 1.25rem;
+		border-radius: 50%;
+		background: var(--color-navy);
+		border: 1.5px solid var(--color-navy);
+		color: var(--color-gold);
+		font-family: var(--font-display);
+		font-size: 1.125rem;
+		font-weight: 500;
+	}
+
+	.stage--last .stage-marker {
+		background: var(--color-gold);
+		border-color: var(--color-gold);
+		color: var(--color-navy-dark);
+	}
+
+	/* Diagonal ridge from this marker up to the next stage's marker.
+	   Width spans one column plus the grid gap; height equals the stagger. */
+	.stage-connector {
+		position: absolute;
+		left: calc(var(--marker) / 2);
+		top: calc(var(--marker) / 2 - var(--rise, 0px));
+		width: calc(100% + var(--gap, 0px));
+		height: var(--rise, 0px);
+		overflow: visible;
+		pointer-events: none;
+	}
+
+	.stage-connector line {
+		stroke: var(--color-gold);
+		stroke-width: 1.5;
+	}
+
+	.stage-media {
+		aspect-ratio: 4 / 3;
 		overflow: hidden;
-		box-shadow: var(--shadow-card);
-		transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
-		height: 100%;
+		border-radius: var(--radius-sm);
+		background: var(--color-cream-alt);
+		margin-bottom: 1.125rem;
 	}
 
-	.programme-card:hover {
-		transform: translateY(-3px);
-		box-shadow: var(--shadow-card-hover);
-		border-color: #DCD6CA;
-	}
-
-	.programme-media {
-		aspect-ratio: 16 / 10;
-		width: 100%;
-		overflow: hidden;
-		background: var(--color-cream);
-	}
-
-	.programme-media img {
+	.stage-media img {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-		transition: transform 360ms ease;
 	}
 
-	.programme-card:hover .programme-media img {
-		transform: scale(1.03);
+	.stage-title {
+		font-size: 1.5rem;
+		margin-bottom: 0.375rem;
 	}
 
-	.programme-body {
-		display: flex;
-		flex-direction: column;
-		flex: 1;
-		padding: 1.25rem 1.375rem 1.375rem;
-	}
-
-	.programme-title {
-		font-family: var(--font-display);
-		font-size: 1.25rem;
-		font-weight: 500;
-		color: var(--color-navy);
-		margin: 0 0 0.5rem 0;
-	}
-
-	.programme-description {
-		font-size: 0.875rem;
+	.stage-description {
+		font-size: 0.9375rem;
 		line-height: 1.55;
-		color: var(--color-muted);
-		margin: 0 0 1.125rem 0;
-		flex: 1;
+		margin-bottom: 1rem;
 	}
 
-	.programme-footer {
-		padding-top: 0.875rem;
-		border-top: 1px solid #EFECE5;
-	}
-
-	.programme-link {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.45rem;
-		font-size: 0.8125rem;
+	.stage-link {
+		align-self: flex-start;
+		font-size: 0.875rem;
 		font-weight: 600;
 		color: var(--color-navy);
+		border-bottom: 1px solid var(--color-gold);
+		padding-bottom: 0.125rem;
 	}
 
-	.programme-arrow {
-		transition: transform var(--transition-fast);
-	}
-
-	.programme-link:hover {
+	.stage-link:hover {
 		color: var(--color-gold-text);
-	}
-
-	.programme-link:hover .programme-arrow {
-		transform: translateX(3px);
 	}
 </style>

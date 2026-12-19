@@ -8,49 +8,42 @@ interface Props {
 const { update } = Astro.props;
 ---
 
-<article class="update-card">
+<article class="update">
 	<div class="update-media">
 		<img
 			src={update.image}
 			alt={update.imageAlt}
-			width="520"
-			height="325"
+			width="176"
+			height="176"
+			loading="lazy"
 		/>
 	</div>
 
-	<div class="update-body">
-		<h3 class="update-title">{update.title}</h3>
-		<p class="update-description">{update.description}</p>
-		<a href={update.link || "#updates"} class="update-link">
-			<span class="update-dash" aria-hidden="true">&mdash;</span>
-			<span>Read more</span>
-			<span class="update-arrow" aria-hidden="true">&rarr;</span>
-		</a>
-	</div>
+	{update.date && <time class="update-date" datetime={update.date}>{update.date}</time>}
+	<h3 class="update-title">
+		<a href={update.link || "#updates"}>{update.title}</a>
+	</h3>
+	<p class="update-description">{update.description}</p>
 </article>
 
 <style>
-	.update-card {
-		display: flex;
-		flex-direction: column;
-		background: var(--color-white);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-md);
-		overflow: hidden;
-		box-shadow: var(--shadow-card);
-		transition: transform var(--transition-base), box-shadow var(--transition-base);
-		height: 100%;
-	}
-
-	.update-card:hover {
-		transform: translateY(-3px);
-		box-shadow: var(--shadow-card-hover);
+	/* Text-first item with a small thumbnail: the supplied news images are
+	   low resolution, so they are kept small enough to stay sharp. */
+	.update {
+		display: grid;
+		grid-template-columns: 5.5rem minmax(0, 1fr);
+		grid-template-rows: auto auto 1fr;
+		column-gap: 1.25rem;
+		align-content: start;
+		padding-top: 1.25rem;
+		border-top: 1px solid var(--color-navy);
 	}
 
 	.update-media {
-		aspect-ratio: 16 / 10;
-		width: 100%;
+		grid-row: 1 / -1;
+		aspect-ratio: 1;
 		overflow: hidden;
+		border-radius: var(--radius-sm);
 		background: var(--color-cream-alt);
 	}
 
@@ -58,59 +51,28 @@ const { update } = Astro.props;
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-		transition: transform 360ms ease;
+		/* Crop the pale band baked into the top of the source images. */
+		transform: scale(1.18);
+		transform-origin: 50% 100%;
 	}
 
-	.update-card:hover .update-media img {
-		transform: scale(1.03);
-	}
-
-	.update-body {
-		display: flex;
-		flex-direction: column;
-		flex: 1;
-		padding: 1.375rem 1.5rem 1.5rem;
+	.update-date {
+		font-size: var(--fs-small);
+		color: var(--color-muted);
+		margin-bottom: 0.25rem;
 	}
 
 	.update-title {
-		font-family: var(--font-display);
 		font-size: 1.25rem;
-		font-weight: 500;
-		color: var(--color-navy);
-		margin: 0 0 0.5rem 0;
+		margin-bottom: 0.375rem;
 	}
 
-	.update-description {
-		font-size: 0.875rem;
-		line-height: 1.55;
-		color: var(--color-muted);
-		margin: 0 0 1.25rem 0;
-		flex: 1;
-	}
-
-	.update-link {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.4rem;
-		font-size: 0.8125rem;
-		font-weight: 600;
-		color: var(--color-navy);
-	}
-
-	.update-dash {
-		color: var(--color-muted);
-		font-weight: 400;
-	}
-
-	.update-arrow {
-		transition: transform var(--transition-fast);
-	}
-
-	.update-link:hover {
+	.update-title a:hover {
 		color: var(--color-gold-text);
 	}
 
-	.update-link:hover .update-arrow {
-		transform: translateX(3px);
+	.update-description {
+		font-size: 0.9375rem;
+		line-height: 1.55;
 	}
 </style>

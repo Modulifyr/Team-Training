@@ -1,0 +1,32 @@
+flowchart TD
+    A([Mock PMS sends reservation event<br/>HTTPS POST]) --> B[1. Webhook received<br/>body size limit 64 KB]
+    B --> C{2. Signature valid?<br/>HMAC-SHA256 + timestamp within 5 min}
+    C -- No --> C1[Respond 401<br/>log rejection, no retry<br/>alert if repeated]
+    C -- Yes --> D{3. Shape and required<br/>fields valid?}
+    D -- No --> D1[Respond 422<br/>park in review queue<br/>alert reservations ops]
+    D -- Yes --> E{4. Idempotency check<br/>event_id already seen?}
+    E -- "Yes, succeeded or in progress" --> E1[Respond 200 duplicate<br/>do nothing else]
+    E -- No --> F[Insert event_id as RECEIVED<br/>respond 202 Accepted]
+    F --> G{5. Stale event?<br/>version lower than last processed<br/>for this reservation_id}
+    G -- Yes --> G1[Mark SKIPPED_STALE<br/>log, no destination call]
+    G -- No --> H[6. Normalise and map<br/>required fields only<br/>drop free text and payment data]
+    H --> I[7. Destination requests<br/>a. Calendar upsert by reservation_id<br/>b. CRM guest upsert by email<br/>c. Internal staff notification]
+    I --> J{Each step succeeded?}
+    J -- Yes --> K[8. Record SUCCEEDED<br/>per step and overall<br/>log metadata only]
+    J -- No --> L{9. Retryable failure?<br/>timeout, 408, 429, 5xx}
+    L -- Yes --> M[Retry failed step only<br/>backoff 1, 5, 15, 60 min + jitter<br/>honour Retry-After<br/>max 5 attempts]
+    M --> I
+    M -- Attempts exhausted --> N
+    L -- "No: 400, 401, 403, 404, 409, 422" --> N[10. Dead-letter queue<br/>status FAILED, encrypted minimal payload<br/>14-day retention]
+    N --> O[Alert on-call channel<br/>event_id + step + error code<br/>no guest data]
+    O --> P[11. Manual recovery<br/>runbook: diagnose, fix cause,<br/>replay by event_id]
+    P --> F2[Replay workflow resets status<br/>and re-enters at step 5]
+    F2 --> G
+    D1 --> P
+
+    classDef reject fill:#f9bebe,stroke:#742D3C,color:#1a1a1a;
+    classDef ok fill:#caecc8,stroke:#2D6A4F,color:#1a1a1a;
+    classDef warn fill:#f9dca4,stroke:#8A7048,color:#1a1a1a;
+    class C1,D1,N,O reject;
+    class K,E1,G1 ok;
+    class M,P,F2 warn;
